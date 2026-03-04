@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align:center;">
+
+    <h2>Welcome to Django Chat 💬</h2>
+
+    {% if user.is_authenticated %}
+        <p>You are logged in as <strong>{{ user.username }}</strong></p>
+
+        <!-- START CHAT BUTTON -->
+        <a href="{% url 'chat' user.username %}" class="btn-primary">Start a Chat</a>
+
+        <hr>
+
+        <h3 id="users">Available Users</h3>
+
+        {% if users %}
+          <div class="user-list">
+            {% for u in users %}
+              <a href="{% url 'chat' u.username %}" class="user-card">
+                👤 {{ u.username }}
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>No other users available.</p>
+        {% endif %}
+
+    {% else %}
+        <p>Please login or register to start chatting.</p>
+
+        <a href="{% url 'login' %}" class="btn-primary">Login</a>
+        <a href="{% url 'register' %}" class="btn-secondary">Register</a>
+    {% endif %}
+
+</div>
+
+
+
+
+<style>
+
+.btn-primary {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 22px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.user-list {
+  max-width: 400px;
+}
+
+.user-card {
+  display: block;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  background: #f1f1f1;
+  text-decoration: none;
+  color: black;
+}
+
+.user-card:hover {
+  background: #ddd;
+}
+.btn-secondary {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 22px;
+    background: #10b981;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+</style>
+{% endblock %}
